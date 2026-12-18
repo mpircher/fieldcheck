@@ -11,7 +11,7 @@ jobs:
         with:
           version: "0.13.7"
           python-version: "3.12"
-      - run: uv run pytest -q
+      - run: uv run --locked python scripts/check_project.py --deliver
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: check-results
