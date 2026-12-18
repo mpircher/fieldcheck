@@ -1,0 +1,11 @@
+{
+  "n_total": 8,
+  "n_valid": 6,
+  "mean_ndvi": 0.18333333333333335,
+  "input_sha256": "72415845c44182941c2655807f28698805dc56c4632dc4e7b7b893fc25b4a205",
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.5.4",
+    "fieldcheck": "0.1.0"
+  }
+}
