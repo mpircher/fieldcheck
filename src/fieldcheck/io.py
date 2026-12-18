@@ -8,24 +8,24 @@ import numpy as np
 
 def read_csv(path: Path):
     """Read the data takes from the CSV file into an array.
-    
+
     Reads the mandatory ''nir'', ''red'' and ''quality'' columns from the
     CSV file.
-    
+
     Parameters
     ----------
     path : pathlib.Path
         path to the CSV
-        
+
     Returns
     -------
-    red : array 
+    red : array
         array of the red observations as floats
     nir : array
         array of the nir values as floats
     quality
         array of quality flas as int
-        
+
     Raises
     ------
     ValueError

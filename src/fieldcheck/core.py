@@ -7,22 +7,22 @@ import numpy as np
 
 def ndvi_value(red, nir, quality):
     """Calculates the ndvi (for a singe data take).
-    
+
     Parameters
     ----------
     red : float
         red measurement value in range ''[-1.0 ,1.0]
-    nir : float 
+    nir : float
         nir measuerement value in range ''[-1.0, 1.0]''
     quality : int
         flag indicating a valid data-take
-        
+
     Returns
     -------
     float
         NDI value, or ''nan'' if invalid input
     """
-    
+
     # Move the calculation from archive/analysis.py here; return its value.
     # Preserve its existing numerical behavior for now, including its defects.
     if red + nir == 0:
@@ -50,16 +50,16 @@ def ndvi_value(red, nir, quality):
 
 def ndvi(red, nir, quality):
     """Calculates the ndvi (for an array).
-    
+
     Parameters
     ----------
     red : array
         array of the red values
-    nir : array 
+    nir : array
         array of the nir values
     quality : array
         arrays of quality flags
-        
+
     Raises
     ------
     ValueError
@@ -78,27 +78,27 @@ def ndvi(red, nir, quality):
 
 
 def summarize(values):
-    """ Computes the mean over all valid observations of ndvi.
-    
-    Masurements with non valid results (''nan'' or ''inf'') are not taken into 
+    """Computes the mean over all valid observations of ndvi.
+
+    Masurements with non valid results (''nan'' or ''inf'') are not taken into
     account.
-    
+
     Parameters
     ----------
     values : array
         array of ndvi values
-        
+
     Returns
     -------
-    dict 
-        Dictionary containing ''n_total'' (int), ''n_valid'' (int), and 
+    dict
+        Dictionary containing ''n_total'' (int), ''n_valid'' (int), and
         ''mean_ndvi'' (float).
-        
+
     Raises
     ------
     ValueError
         If 'values' is not an array
-    
+
     """
     values = np.asarray(values, dtype=float)
     if values.ndim != 1:

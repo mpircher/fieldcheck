@@ -18,26 +18,26 @@ logger = logging.getLogger(__name__)
 
 def main(argv=None):
     """Controls the comand line interface.
-    
-    Parses command-line arguments, reads the data from the CSV and computes the 
+
+    Parses command-line arguments, reads the data from the CSV and computes the
     ndvi and mean value. It writes the JSON file to the output path.
-    
+
     Parameters
     ----------
     argv : list of string
         various command line arguments.
-        
+
     Returns
     -------
-    int 
+    int
         If return value is ''0'' the report was written correctly
         if return is ''2'' something went wrong
-        
+
     Raises
     ------
-    ValueError 
+    ValueError
             If no valid data take is present
-    
+
     """
     parser = argparse.ArgumentParser(description="Summarize synthetic reflectance CSV")
     parser.add_argument("input", type=Path)
