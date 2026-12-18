@@ -43,7 +43,7 @@ def main():
         project("python", "scripts/build_docs.py")
         run(uv, "build", "--python", python)
         if args.deliver:
-            wheel = root / "dist/fieldcheck_workshop-0.1.0-py3-none-any.whl"
+            wheel = root / "dist/fieldcheck_workshop_mpircher-0.1.0-py3-none-any.whl "
             # The file name is fixed for this workshop. Change it with the project version.
             with tempfile.TemporaryDirectory(
                 prefix="fieldcheck-installed-"
