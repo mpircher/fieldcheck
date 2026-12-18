@@ -60,7 +60,7 @@ def main(argv=None):
         report["versions"] = {
             "python": platform.python_version(),
             "numpy": np.__version__,
-            "fieldcheck": version("fieldcheck-workshop"),
+            "fieldcheck": version("fieldcheck-workshop-mpircher"),
         }
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")

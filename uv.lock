@@ -123,7 +123,7 @@ wheels = [
 ]
 
 [[package]]
-name = "fieldcheck-workshop"
+name = "fieldcheck-workshop-mpircher"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

@@ -3,7 +3,7 @@ requires = ["hatchling>=1.27,<2"]
 build-backend = "hatchling.build"
 
 [project]
-name = "fieldcheck-workshop"
+name = "fieldcheck-workshop-mpircher"
 version = "0.1.0"
 description = "Synthetic reflectance analysis for a research software workshop"
 requires-python = ">=3.12,<3.16"
