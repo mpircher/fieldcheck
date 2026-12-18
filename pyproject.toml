@@ -15,7 +15,12 @@ classifiers = ["Private :: Do Not Upload"]
 fieldcheck = "fieldcheck.cli:main"
 
 [dependency-groups]
-dev = ["pytest>=8,<10", "pytest-cov>=6,<8", "ruff>=0.14,<1"]
+dev = [
+    "pdoc>=16.0.0",
+    "pytest>=8,<10",
+    "pytest-cov>=6,<8",
+    "ruff>=0.14,<1",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/fieldcheck"]

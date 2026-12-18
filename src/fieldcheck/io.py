@@ -7,7 +7,30 @@ import numpy as np
 
 
 def read_csv(path: Path):
-    """Read red,nir,quality columns; additional columns such as id are allowed."""
+    """Read the data takes from the CSV file into an array.
+    
+    Reads the mandatory ''nir'', ''red'' and ''quality'' columns from the
+    CSV file.
+    
+    Parameters
+    ----------
+    path : pathlib.Path
+        path to the CSV
+        
+    Returns
+    -------
+    red : array 
+        array of the red observations as floats
+    nir : array
+        array of the nir values as floats
+    quality
+        array of quality flas as int
+        
+    Raises
+    ------
+    ValueError
+        If a required column is missing or contains a invslid number
+    """
     with path.open(encoding="utf-8", newline="") as stream:
         reader = csv.DictReader(stream)
         if not {"red", "nir", "quality"}.issubset(reader.fieldnames or []):

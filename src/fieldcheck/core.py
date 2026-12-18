@@ -6,7 +6,23 @@ import numpy as np
 
 
 def ndvi_value(red, nir, quality):
-    """Lab 2: extract the script's calculation for one observation."""
+    """Calculates the ndvi (for a singe data take).
+    
+    Parameters
+    ----------
+    red : float
+        red measurement value in range ''[-1.0 ,1.0]
+    nir : float 
+        nir measuerement value in range ''[-1.0, 1.0]''
+    quality : int
+        flag indicating a valid data-take
+        
+    Returns
+    -------
+    float
+        NDI value, or ''nan'' if invalid input
+    """
+    
     # Move the calculation from archive/analysis.py here; return its value.
     # Preserve its existing numerical behavior for now, including its defects.
     if red + nir == 0:
@@ -33,7 +49,22 @@ def ndvi_value(red, nir, quality):
 
 
 def ndvi(red, nir, quality):
-    """Supplied wrapper: apply the scalar function to equally shaped 1-D inputs."""
+    """Calculates the ndvi (for an array).
+    
+    Parameters
+    ----------
+    red : array
+        array of the red values
+    nir : array 
+        array of the nir values
+    quality : array
+        arrays of quality flags
+        
+    Raises
+    ------
+    ValueError
+        If 'red', 'nir', and 'quality' have not the same size
+    """
     red = np.asarray(red, dtype=float)
     nir = np.asarray(nir, dtype=float)
     quality = np.asarray(quality)
@@ -47,7 +78,28 @@ def ndvi(red, nir, quality):
 
 
 def summarize(values):
-    """Lab 2: extract the script's filtering, counting, and mean calculation."""
+    """ Computes the mean over all valid observations of ndvi.
+    
+    Masurements with non valid results (''nan'' or ''inf'') are not taken into 
+    account.
+    
+    Parameters
+    ----------
+    values : array
+        array of ndvi values
+        
+    Returns
+    -------
+    dict 
+        Dictionary containing ''n_total'' (int), ''n_valid'' (int), and 
+        ''mean_ndvi'' (float).
+        
+    Raises
+    ------
+    ValueError
+        If 'values' is not an array
+    
+    """
     values = np.asarray(values, dtype=float)
     if values.ndim != 1:
         raise ValueError("values must be 1-D")
