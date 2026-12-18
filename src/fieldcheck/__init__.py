@@ -2,4 +2,4 @@
 
 from .core import ndvi, ndvi_value, summarize
 
-#__all__ = ["ndvi", "ndvi_value", "summarize"]
+__all__ = ["ndvi", "ndvi_value", "summarize", "cli", "io"]
